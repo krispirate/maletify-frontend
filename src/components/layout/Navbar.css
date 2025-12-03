@@ -1,0 +1,130 @@
+/* --- CONTENEDOR PRINCIPAL --- */
+.custom-navbar {
+  background-color: #ffffff;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05); /* Sombra muy sutil y elegante */
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Asegura que esté siempre encima del slider */
+  font-family: 'Arial', sans-serif;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px; /* Alineado con el footer y el home */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- LOGO --- */
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1a3a6e; /* Azul oscuro corporativo */
+  text-decoration: none;
+  letter-spacing: -0.5px;
+  transition: color 0.3s ease;
+}
+
+.nav-logo:hover {
+  color: #0066ff; /* Cambio sutil al pasar el mouse */
+}
+
+/* --- MENÚ (DERECHA) --- */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Espacio entre elementos */
+}
+
+/* --- ENLACES NORMALES (Login, Perfil, Listas) --- */
+.nav-link-item {
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+/* Efecto hover: cambio de color */
+.nav-link-item:hover {
+  color: #0066ff;
+}
+
+/* --- BOTÓN DESTACADO (Registrarse) --- */
+.nav-btn-primary {
+  text-decoration: none;
+  background-color: #0066ff; /* Azul brillante */
+  color: white;
+  padding: 10px 25px;
+  border-radius: 30px; /* Bordes redondos como en el Home */
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 102, 255, 0.2);
+}
+
+.nav-btn-primary:hover {
+  background-color: #0052cc;
+  transform: translateY(-2px);
+  color: white;
+}
+
+/* --- BOTÓN CERRAR SESIÓN (Logout) --- */
+.nav-btn-logout {
+  background-color: transparent;
+  border: 1px solid #ff4d4d; /* Borde rojo sutil */
+  color: #ff4d4d;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.nav-btn-logout:hover {
+  background-color: #ff4d4d;
+  color: white;
+}
+
+/* --- RESPONSIVE (Móviles pequeños) --- */
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-menu {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* ... resto de tu CSS anterior ... */
+
+/* --- BOTÓN ADMIN (Panel Admin) --- */
+.nav-btn-admin {
+  text-decoration: none;
+  background-color: transparent;
+  border: 1px solid #ffc107; /* Borde Dorado */
+  color: #ffc107;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px; /* Espacio para el icono */
+}
+
+.nav-btn-admin:hover {
+  background-color: #ffc107; /* Fondo Dorado al pasar mouse */
+  color: white; /* Texto blanco */
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.4); /* Un brillo sutil */
+  transform: translateY(-1px);
+}

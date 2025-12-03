@@ -1,0 +1,135 @@
+/* --- ESTRUCTURA PRINCIPAL --- */
+.register-split-screen {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    font-family: 'Arial', sans-serif;
+    background-color: #fff;
+}
+
+/* --- LADO IZQUIERDO (IMAGEN) --- */
+.register-image-side {
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+}
+
+/* Capa oscura (Overlay) */
+.register-image-side::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* Degradado ligeramente diferente al login (más violeta quizás) o igual */
+    background: linear-gradient(to top, rgba(26, 58, 110, 0.85), rgba(26, 58, 110, 0.3));
+    z-index: 1;
+}
+
+.image-overlay-content {
+    position: relative;
+    z-index: 2;
+    color: white;
+    max-width: 500px;
+}
+
+.brand-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.brand-tagline {
+    font-size: 1.2rem;
+    font-weight: 500;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+/* --- LADO DERECHO (FORMULARIO) --- */
+.register-form-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background-color: #ffffff;
+}
+
+.register-form-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* --- INPUTS Y BOTONES --- */
+.register-form-container .form-control-lg {
+    height: 50px; /* Un pelín más pequeño que login para que quepan 3 campos bien */
+    border: 2px solid #eee;
+    background-color: #f8f9fa;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.register-form-container .form-control-lg:focus {
+    box-shadow: none;
+    border-color: #0066ff;
+    background-color: #fff;
+}
+
+/* Inputs con error */
+.register-form-container .form-control.is-invalid {
+    border-color: #ff4d4d;
+    background-image: none; /* Quitamos el icono de exclamación por defecto de bootstrap si molesta */
+}
+
+/* Mensaje de error */
+.error-msg {
+    color: #ff4d4d;
+    font-size: 0.85rem;
+    margin-left: 15px;
+    margin-top: 5px;
+    display: block;
+    font-weight: 600;
+}
+
+/* Botón principal */
+.register-form-container .btn-primary {
+    height: 55px;
+    background-color: #0066ff; /* Mantener azul, no verde, para consistencia de marca */
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.2);
+}
+
+.register-form-container .btn-primary:hover {
+    background-color: #0052cc;
+    transform: translateY(-2px);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+    .register-split-screen {
+        flex-direction: column;
+    }
+
+    .register-image-side {
+        min-height: 200px;
+        flex: none;
+        padding: 30px;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .register-form-side {
+        padding: 20px;
+    }
+}

@@ -1,0 +1,226 @@
+/* --- FONDO GENERAL --- */
+.notifications-page {
+  min-height: calc(100vh - 70px);
+  background-color: #f8f9fa; /* Fondo gris muy claro, casi blanco */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+  font-family: 'Arial', sans-serif;
+}
+
+.notifications-card {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* --- ENCABEZADO --- */
+.notifications-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Contenedor para centrar el contenido del header */
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Icono Campana Grande y Dorada */
+.header-icon {
+  font-size: 3rem;
+  background-color: #fff;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+  /* Truco para que el emoji parezca dorado si el navegador lo soporta, 
+     o puedes usar color texto si usas una fuente de iconos */
+  text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/* Pseudo-elemento para darle un tinte dorado al fondo de la campana si se desea */
+.header-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.header-title {
+  font-size: 1.8rem;
+  color: #1a3a6e; /* Azul oscuro corporativo */
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Contador simple debajo del título */
+.badge-count {
+  font-size: 1.1rem;
+  color: #666;
+  margin-top: 5px;
+  font-weight: 400;
+  background: none; /* Quitamos el fondo rojo del diseño anterior */
+  padding: 0;
+}
+
+/* Ocultar botón limpiar para igualar diseño */
+.btn-clear, .btn-clear-all {
+  display: none;
+}
+
+/* --- LISTA DE NOTIFICACIONES --- */
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Espacio entre tarjetas */
+}
+
+/* --- TARJETA INDIVIDUAL (ESTILO ULTRA PRO) --- */
+.notification-item {
+  background-color: #f0fdf4; /* Verde menta muy suave */
+  border: 1px solid #bbf7d0; /* Borde verde suave */
+  border-radius: 6px;
+  padding: 20px 20px 50px 20px; /* Padding inferior extra para el botón */
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.notification-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+}
+
+/* Estilos específicos por tipo */
+.notification-item:has(.type-alerta) {
+  background-color: #fff5f5;
+  border-color: #fed7d7;
+}
+.notification-item:has(.type-info) {
+  background-color: #ebf8ff;
+  border-color: #bee3f8;
+}
+
+/* ICONOS Y CONTENIDO */
+.notif-icon-area {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+/* El Check Verde */
+.icon-circle {
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: transparent;
+  width: auto;
+  height: auto;
+}
+
+.type-success { color: #22c55e; }
+.type-alerta { color: #ef4444; }
+.type-info { color: #3b82f6; }
+
+/* Texto */
+.notif-content {
+  margin-left: 30px; /* Espacio para no chocar con el icono */
+}
+
+.notif-top {
+  margin-bottom: 5px;
+}
+
+.notif-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937; /* Gris oscuro */
+  margin: 0;
+}
+
+.notif-time {
+  display: block;
+  font-size: 0.75rem;
+  color: #9ca3af; /* Gris claro */
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+.notif-message {
+  font-size: 0.9rem;
+  color: #4b5563; /* Gris medio */
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* --- BOTÓN CERRAR (CUADRADO FLOTANTE) --- */
+.btn-delete-item {
+  position: absolute;
+  bottom: 15px;
+  left: 50px; /* Alineado con el inicio del texto */
+  background-color: white;
+  border: 1px solid #e5e7eb; /* Borde gris muy suave */
+  color: #9ca3af;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px; /* Ligeramente redondeado, casi cuadrado */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: all 0.2s;
+  padding-bottom: 2px; /* Ajuste visual */
+}
+
+.btn-delete-item:hover {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+/* --- FOOTER --- */
+.notifications-footer {
+  margin-top: 40px;
+  text-align: left;
+  padding-left: 5px;
+}
+
+.btn-back-profile {
+  color: #0066ff;
+  text-decoration: underline;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-back-profile:hover {
+  color: #0044cc;
+}
+
+/* ESTADOS */
+.loading-text, .empty-text {
+  text-align: center;
+  color: #9ca3af;
+  margin-top: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}
+.empty-emoji { font-size: 3rem; display: block; margin-bottom: 10px; }

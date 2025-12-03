@@ -1,0 +1,173 @@
+/* --- CONTENEDOR GENERAL --- */
+.help-page {
+  font-family: 'Arial', sans-serif;
+  background-color: #f4f7fc; /* Fondo gris azulado suave */
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* --- ENCABEZADO (HERO) --- */
+.help-header {
+  background-color: #1a3a6e; /* Azul corporativo */
+  color: white;
+  text-align: center;
+  padding: 60px 20px 80px; /* Padding inferior extra para el efecto visual */
+  margin-bottom: -40px; /* Truco para que las tarjetas suban un poco sobre el azul */
+}
+
+.help-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.help-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* --- BARRA DE BÚSQUEDA --- */
+.search-bar-container {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 15px 20px 15px 50px; /* Espacio a la izq para la lupa */
+  border-radius: 30px;
+  border: none;
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  outline: none;
+  transition: transform 0.3s;
+}
+
+.search-input:focus {
+  transform: scale(1.02);
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* --- CONTENEDOR DE PREGUNTAS --- */
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2; /* Para que quede encima del fondo azul */
+}
+
+/* --- TARJETA DE PREGUNTA (ITEM) --- */
+.faq-item {
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  overflow: hidden; /* Para ocultar la respuesta al cerrar */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+/* PREGUNTA (CABECERA) */
+.faq-question {
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq-question h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.toggle-icon {
+  font-size: 1.5rem;
+  color: #0066ff;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+
+/* Estado activo (abierto) */
+.faq-item.active .toggle-icon {
+  transform: rotate(180deg); /* Opcional: girar si usas una flecha */
+  color: #1a3a6e;
+}
+
+.faq-item.active .faq-question h3 {
+  color: #0066ff; /* Resaltar título al abrir */
+}
+
+/* RESPUESTA (OCULTA/VISIBLE) */
+.faq-answer {
+  max-height: 0; /* Oculto por defecto */
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease;
+  background-color: #fafafa; /* Fondo un poco más gris para la respuesta */
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px; /* Altura suficiente para el texto */
+  padding: 0 25px 25px 25px;
+  border-top: 1px solid #eee;
+}
+
+.faq-answer p {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* --- BANNER DE CONTACTO --- */
+.contact-banner {
+  text-align: center;
+  margin-top: 60px;
+  padding: 40px 20px;
+}
+
+.contact-banner h3 {
+  color: #1a3a6e;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.contact-banner p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.btn-contact {
+  background-color: #0066ff;
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 102, 255, 0.3);
+}
+
+.btn-contact:hover {
+  background-color: #0052cc;
+  transform: translateY(-2px);
+}

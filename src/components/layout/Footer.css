@@ -1,0 +1,139 @@
+/* --- FOOTER GENERAL --- */
+.footer {
+  background-color: #152c55; /* Un tono un poco más oscuro que el de la newsletter para dar profundidad */
+  color: #ecf0f1; /* Blanco suave, no puro, para no cansar la vista */
+  padding-top: 60px;
+  font-family: 'Arial', sans-serif;
+  border-top: 5px solid #0066ff; /* Línea de acento azul brillante arriba */
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap; /* Para que se adapte a móviles */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 50px;
+  gap: 40px;
+}
+
+/* --- COLUMNAS --- */
+.footer-col {
+  flex: 1;
+  min-width: 250px;
+}
+
+.brand-col {
+  flex: 1.5; /* La columna de la marca es un poco más ancha */
+}
+
+/* Títulos y Logos */
+.footer-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.footer-col h4 {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #0066ff; /* Títulos de columnas en azul brillante */
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.footer-desc {
+  line-height: 1.6;
+  color: #bdc3c7; /* Gris claro */
+  margin-bottom: 25px;
+  max-width: 300px;
+}
+
+/* --- ENLACES Y LISTAS --- */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+  color: #bdc3c7;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.footer-col ul li a:hover {
+  color: #fff;
+  padding-left: 5px; /* Efecto de pequeño desplazamiento a la derecha */
+  color: #0066ff; /* Se ilumina en azul al pasar el mouse */
+}
+
+/* --- REDES SOCIALES (Estilo texto minimalista) --- */
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 15px;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  background-color: #0066ff;
+  border-color: #0066ff;
+  transform: translateY(-3px);
+}
+
+/* --- BARRA INFERIOR --- */
+.footer-bottom {
+  background-color: #0f2142; /* Aún más oscuro para el fondo final */
+  padding: 20px 20px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: space-between; /* Separa copyright y "hecho con" */
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+.made-with {
+  font-weight: bold;
+  color: #bdc3c7;
+}
+
+/* --- RESPONSIVE (Móvil) --- */
+@media (max-width: 768px) {
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .footer-col {
+    text-align: center; /* Centrar todo en móvil */
+  }
+  
+  .social-links {
+    justify-content: center;
+  }
+  
+  .footer-desc {
+    margin: 0 auto 25px; /* Centrar descripción */
+  }
+}

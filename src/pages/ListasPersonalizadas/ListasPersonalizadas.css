@@ -1,0 +1,238 @@
+/* --- FONDO DE PÁGINA --- */
+.builder-page {
+  min-height: calc(100vh - 70px);
+  background-color: #f4f7fc;
+  padding: 40px 20px;
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.builder-container {
+  width: 100%;
+  max-width: 700px; /* Ancho enfocado */
+}
+
+/* --- ENCABEZADO --- */
+.builder-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.builder-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1a3a6e;
+  margin-bottom: 10px;
+}
+
+.builder-subtitle {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* --- TARJETA PRINCIPAL --- */
+.builder-card {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+/* --- SECCIONES DEL FORMULARIO --- */
+.form-section {
+  margin-bottom: 30px;
+}
+
+.input-label {
+  display: block;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  margin-left: 5px;
+}
+
+/* INPUTS */
+.builder-input {
+  width: 100%;
+  padding: 15px 20px;
+  border: 2px solid #eaedf0;
+  border-radius: 12px;
+  font-size: 1rem;
+  background-color: #f9fafb;
+  transition: all 0.3s;
+  box-sizing: border-box;
+}
+
+.builder-input:focus {
+  border-color: #0066ff;
+  background-color: white;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.1);
+}
+
+.title-input {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Wrapper para input + botón */
+.add-item-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.item-input {
+  flex: 1;
+}
+
+.btn-add {
+  background-color: #0066ff;
+  color: white;
+  border: none;
+  width: 55px; /* Cuadrado con bordes redondeados */
+  border-radius: 12px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 5px; /* Ajuste visual del signo + */
+}
+
+.btn-add:hover {
+  background-color: #0052cc;
+  transform: scale(1.05);
+}
+
+/* --- ÁREA DE ÍTEMS --- */
+.items-area {
+  background-color: #fcfcfc;
+  border: 2px dashed #e0e0e0; /* Borde punteado para indicar "zona de soltar" visual */
+  border-radius: 15px;
+  padding: 20px;
+  min-height: 150px;
+}
+
+.items-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  color: #888;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Estado vacío */
+.empty-list-placeholder {
+  text-align: center;
+  color: #aaa;
+  padding: 30px;
+  font-style: italic;
+}
+
+/* GRILLA DE ÍTEMS (TAGS) */
+.items-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.item-tag {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  padding: 8px 12px 8px 15px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+  transition: all 0.2s;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.item-tag:hover {
+  border-color: #0066ff;
+  transform: translateY(-2px);
+}
+
+.item-text {
+  font-weight: 500;
+  color: #333;
+}
+
+.btn-remove-item {
+  background: #ffecec;
+  color: #ff4d4d;
+  border: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-remove-item:hover {
+  background: #ff4d4d;
+  color: white;
+}
+
+/* --- FOOTER Y BOTÓN GUARDAR --- */
+.builder-footer {
+  margin-top: 40px;
+}
+
+.btn-save-list {
+  width: 100%;
+  height: 55px;
+  background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 10px 20px rgba(0, 102, 255, 0.2);
+}
+
+.btn-save-list:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(0, 102, 255, 0.3);
+}
+
+.btn-save-list:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .builder-card {
+    padding: 25px;
+  }
+  .builder-title {
+    font-size: 2rem;
+  }
+}

@@ -1,0 +1,133 @@
+/* --- ESTRUCTURA PRINCIPAL (SPLIT SCREEN) --- */
+.login-split-screen {
+    display: flex;
+    min-height: 100vh; /* Ocupa toda la altura de la pantalla */
+    width: 100%;
+    font-family: 'Arial', sans-serif;
+    background-color: #fff;
+}
+
+/* --- LADO IZQUIERDO (IMAGEN) --- */
+.login-image-side {
+    flex: 1;
+    /* AQUÍ PONES LA RUTA DE TU IMAGEN LOCAL */
+    
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 60px;
+}
+
+/* Capa oscura sobre la imagen para que el texto se lea bien */
+.login-image-side::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(26, 58, 110, 0.8), rgba(26, 58, 110, 0.2)); /* Degradado azul oscuro */
+    z-index: 1;
+}
+
+.image-overlay-content {
+    position: relative;
+    z-index: 2; /* Encima de la capa oscura */
+    color: white;
+    max-width: 500px;
+}
+
+.brand-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.brand-tagline {
+    font-size: 1.4rem;
+    font-weight: 500;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+/* --- LADO DERECHO (FORMULARIO) --- */
+.login-form-side {
+    flex: 1; /* Ocupa el otro 50% */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background-color: #ffffff;
+}
+
+.login-form-container {
+    width: 100%;
+    max-width: 450px; /* Ancho máximo del formulario */
+    padding: 20px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* --- ESTILOS DE INPUTS Y BOTONES (Sobreescribiendo Bootstrap sutilmente) --- */
+/* Inputs redondeados y limpios */
+.login-form-container .form-control-lg {
+    height: 55px;
+    border: 2px solid #eee;
+    background-color: #f8f9fa;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.login-form-container .form-control-lg:focus {
+    box-shadow: none;
+    border-color: #0066ff; /* Color de acento al enfocar */
+    background-color: #fff;
+}
+
+/* Botón principal */
+.login-form-container .btn-primary {
+    height: 55px;
+    background-color: #0066ff;
+    border: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.2);
+}
+
+.login-form-container .btn-primary:hover {
+    background-color: #0052cc;
+    transform: translateY(-2px);
+}
+
+/* --- RESPONSIVE (Móvil) --- */
+@media (max-width: 992px) {
+    .login-split-screen {
+        flex-direction: column; /* En móvil, uno debajo del otro */
+    }
+
+    .login-image-side {
+        min-height: 250px; /* Altura fija para la imagen en móvil */
+        flex: none;
+        padding: 30px;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .brand-title {
+        font-size: 2.5rem;
+    }
+
+    .brand-tagline {
+        font-size: 1.1rem;
+    }
+    
+    .login-form-side {
+        flex: none;
+        padding: 40px 20px;
+    }
+}

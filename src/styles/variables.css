@@ -1,0 +1,14 @@
+/* src/styles/variables.css */
+
+:root {
+    --color-primary: #0d6efd;
+    --color-secondary: #6c757d;
+    --color-success: #198754;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-light: #f8f9fa;
+    --color-dark: #212529;
+
+    --radius: 12px;
+    --shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
